@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>탁구발전소24 고객만족도 설문 · 어린이대공원역점</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8630A;
+    --orange-light: #FFF3EC;
+    --orange-mid: #F5A570;
+    --bg: #F7F5F2;
+    --card: #FFFFFF;
+    --text: #1A1A1A;
+    --muted: #6B6B6B;
+    --border: #E8E4DE;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 4rem;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--orange);
+    padding: 2.5rem 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 40px; bottom: -60px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .hero-meta span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hero-meta svg { opacity: 0.8; }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .progress-inner { max-width: 600px; margin: 0 auto; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--orange);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* MAIN */
+  .main { max-width: 600px; margin: 0 auto; padding: 1.5rem 1rem 0; }
+
+  /* SECTION */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.4s ease forwards;
+  }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 26px; height: 26px;
+    background: var(--orange-light);
+    color: var(--orange);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* QUESTION */
+  .q { margin-bottom: 1.5rem; }
+  .q:last-child { margin-bottom: 0; }
+  .q-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 4px;
+  }
+  .q-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  /* STAR */
+  .stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .stars input { display: none; }
+  .stars label {
+    font-size: 28px;
+    cursor: pointer;
+    color: #DDD;
+    transition: color 0.1s, transform 0.1s;
+    line-height: 1;
+    user-select: none;
+  }
+  .stars label:hover,
+  .stars label.lit { color: var(--orange); }
+  .stars label:active { transform: scale(1.2); }
+  .star-hint {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #AAAAAA;
+  }
+
+  /* RADIO CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips input { display: none; }
+  .chips label {
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--muted);
+    background: var(--bg);
+    transition: all 0.15s;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+  .chips label:hover { border-color: var(--orange-mid); color: var(--orange); background: var(--orange-light); }
+  .chips input:checked + label {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* TEXTAREA */
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6;
+    transition: border-color 0.15s;
+  }
+  textarea::placeholder { color: #BBBBBB; }
+  textarea:focus { outline: none; border-color: var(--orange); background: #fff; }
+
+  /* DIVIDER */
+  .q-divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+  /* SUBMIT */
+  .submit-area { padding: 1.5rem 1rem 0; max-width: 600px; margin: 0 auto; }
+  .submit-btn {
+    width: 100%;
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+  .submit-btn:hover { opacity: 0.9; }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { background: #CCC; cursor: not-allowed; }
+  .submit-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  /* LOADING */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--border);
+    border-top-color: var(--orange);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-txt { font-size: 14px; color: var(--muted); }
+
+  /* DONE */
+  .done-screen {
+    display: none;
+    max-width: 600px;
+    margin: 3rem auto;
+    padding: 1rem;
+    text-align: center;
+  }
+  .done-screen.show { display: block; }
+  .done-icon-wrap {
+    width: 80px; height: 80px;
+    background: var(--orange-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 36px;
+  }
+  .done-screen h2 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .done-screen p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .done-brand { margin-top: 2rem; font-size: 12px; color: #CCC; }
+
+  /* ERROR */
+  .error-msg {
+    display: none;
+    background: #FFF0F0;
+    border: 1px solid #FFD0D0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #C0392B;
+    margin-top: 12px;
+    text-align: center;
+  }
+  .error-msg.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">어린이대공원역점</div>
+    <h1>탁구발전소24<br>고객만족도 설문</h1>
+    <p>소중한 의견은 더 나은 시설과 서비스를<br>만드는 데 직접 반영됩니다.</p>
+    <div class="hero-meta">
+      <span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        약 3분 소요
+      </span>
+      <span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        익명 수집
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-label">
+      <span id="prog-label">설문 시작 전</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div id="survey-wrap">
+  <div class="main">
+
+    <!-- 섹션1 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">시설 쾌적함 및 환경</div>
+      </div>
+
+      <div class="q">
+        <div class="q-label">탁구장 내부 온도는 운동하기에 적절했나요?</div>
+        <div class="q-sub">너무 덥거나 춥지는 않았나요?</div>
+        <div class="stars" id="star-temp">
+          <input type="radio" name="q_temp" id="temp1" value="1"><label for="temp1">★</label>
+          <input type="radio" name="q_temp" id="temp2" value="2"><label for="temp2">★</label>
+          <input type="radio" name="q_temp" id="temp3" value="3"><label for="temp3">★</label>
+          <input type="radio" name="q_temp" id="temp4" value="4"><label for="temp4">★</label>
+          <input type="radio" name="q_temp" id="temp5" value="5"><label for="temp5">★</label>
+        </div>
+        <div class="star-hint"><span>매우 불만족</span><span>매우 만족</span></div>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q">
+        <div class="q-label">입장 시 지하 특유의 냄새나 공기 답답함을 느끼셨나요?</div>
+        <div class="chips">
+          <input type="radio" name="q_air" id="air1" value="전혀 없었다"><label for="air1">전혀 없었다</label>
+          <input type="radio" name="q_air" id="air2" value="약간 있었다"><label for="air2">약간 있었다</label>
+          <input type="radio" name="q_air" id="air3" value="꽤 심했다"><label for="air3">꽤 심했다</label>
+        </div>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q">
+        <div class="q-label">바닥 및 탁구대 주변 청결 상태는 어떠했나요?</div>
+        <div class="stars" id="star-clean">
+          <input type="radio" name="q_clean" id="cl1" value="1"><label for="cl1">★</label>
+          <input type="radio" name="q_clean" id="cl2" value="2"><label for="cl2">★</label>
+          <input type="radio" name="q_clean" id="cl3" value="3"><label for="cl3">★</label>
+          <input type="radio" name="q_clean" id="cl4" value="4"><label for="cl4">★</label>
+          <input type="radio" name="q_clean" id="cl5" value="5"><label for="cl5">★</label>
+        </div>
+        <div class="star-hint"><span>매우 불만족</span><span>매우 만족</span></div>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q">
+        <div class="q-label">조명 상태는 적절했나요?</div>
+        <div class="q-sub">탁구공이 안 보일 정도로 눈부시거나 너무 어두운 곳이 있었나요?</div>
+        <div class="chips">
+          <input type="radio" name="q_light" id="lt1" value="너무 밝음"><label for="lt1">너무 밝음</label>
+          <input type="radio" name="q_light" id="lt2" value="적절함"><label for="lt2">적절함</label>
+          <input type="radio" name="q_light" id="lt3" value="너무 어두움"><label for="lt3">너무 어두움</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 섹션2 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">장비 및 편의시설</div>
+      </div>
+
+      <div class="q">
+        <div class="q-label">비치된 라켓 러버 상태와 탁구공 수량은 만족스러우셨나요?</div>
+        <div class="stars" id="star-equip">
+          <input type="radio" name="q_equip" id="eq1" value="1"><label for="eq1">★</label>
+          <input type="radio" name="q_equip" id="eq2" value="2"><label for="eq2">★</label>
+          <input type="radio" name="q_equip" id="eq3" value="3"><label for="eq3">★</label>
+          <input type="radio" name="q_equip" id="eq4" value="4"><label for="eq4">★</label>
+          <input type="radio" name="q_equip" id="eq5" value="5"><label for="eq5">★</label>
+        </div>
+        <div class="star-hint"><span>매우 불만족</span><span>매우 만족</span></div>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q">
+        <div class="q-label">대기 의자, 정수기 등 휴식 편의시설은 충분했나요?</div>
+        <div class="stars" id="star-rest">
+          <input type="radio" name="q_rest" id="rs1" value="1"><label for="rs1">★</label>
+          <input type="radio" name="q_rest" id="rs2" value="2"><label for="rs2">★</label>
+          <input type="radio" name="q_rest" id="rs3" value="3"><label for="rs3">★</label>
+          <input type="radio" name="q_rest" id="rs4" value="4"><label for="rs4">★</label>
+          <input type="radio" name="q_rest" id="rs5" value="5"><label for="rs5">★</label>
+        </div>
+        <div class="star-hint"><span>매우 불만족</span><span>매우 만족</span></div>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q">
+        <div class="q-label">탈의실 또는 외투 거치대 이용 시 불편한 점이 있었나요?</div>
+        <div class="chips">
+          <input type="radio" name="q_change" id="ch1" value="불편했다"><label for="ch1">불편했다</label>
+          <input type="radio" name="q_change" id="ch2" value="괜찮았다"><label for="ch2">괜찮았다</label>
+          <input type="radio" name="q_change" id="ch3" value="이용 안 함"><label for="ch3">이용 안 함</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 섹션3 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title">예약 및 결제 시스템</div>
+      </div>
+
+      <div class="q">
+        <div class="q-label">예약 앱/웹 또는 현장 키오스크 이용이 편리했나요?</div>
+        <div class="q-sub">오류가 발생하거나 과정이 복잡했던 경험이 있으신가요?</div>
+        <div class="stars" id="star-app">
+          <input type="radio" name="q_app" id="ap1" value="1"><label for="ap1">★</label>
+          <input type="radio" name="q_app" id="ap2" value="2"><label for="ap2">★</label>
+          <input type="radio" name="q_app" id="ap3" value="3"><label for="ap3">★</label>
+          <input type="radio" name="q_app" id="ap4" value="4"><label for="ap4">★</label>
+          <input type="radio" name="q_app" id="ap5" value="5"><label for="ap5">★</label>
+        </div>
+        <div class="star-hint"><span>매우 불편함</span><span>매우 편리함</span></div>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q">
+        <div class="q-label">이용 요금이 시설 수준 대비 적절하다고 생각하시나요?</div>
+        <div class="chips">
+          <input type="radio" name="q_price" id="pr1" value="비싸다"><label for="pr1">비싸다</label>
+          <input type="radio" name="q_price" id="pr2" value="적절하다"><label for="pr2">적절하다</label>
+          <input type="radio" name="q_price" id="pr3" value="저렴하다"><label for="pr3">저렴하다</label>
+        </div>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q">
+        <div class="q-label">입구 출입 인증(태블릿/QR) 시 인식이 잘 됐나요?</div>
+        <div class="chips">
+          <input type="radio" name="q_qr" id="qr1" value="잘 됐다"><label for="qr1">잘 됐다</label>
+          <input type="radio" name="q_qr" id="qr2" value="인식 오류 있었다"><label for="qr2">인식 오류 있었다</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 섹션4 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title">건의사항 및 기타</div>
+      </div>
+
+      <div class="q">
+        <div class="q-label">추가로 비치되었으면 하는 물품이 있나요?</div>
+        <div class="q-sub">예: 손소독제, 수건, 자판기, 응급약 등</div>
+        <textarea name="q_items" placeholder="자유롭게 입력해주세요"></textarea>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q">
+        <div class="q-label">무인 로봇 레슨 또는 원격 레슨 프로그램이 생긴다면 이용하실 의향이 있나요?</div>
+        <div class="chips">
+          <input type="radio" name="q_lesson" id="le1" value="있다"><label for="le1">있다</label>
+          <input type="radio" name="q_lesson" id="le2" value="고려해볼 수 있다"><label for="le2">고려해볼 수 있다</label>
+          <input type="radio" name="q_lesson" id="le3" value="없다"><label for="le3">없다</label>
+        </div>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q">
+        <div class="q-label">본사에 꼭 전하고 싶은 불편함이나 개선 아이디어를 자유롭게 적어주세요.</div>
+        <textarea name="q_free" placeholder="어떤 내용이든 환영합니다" style="min-height: 110px;"></textarea>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <div class="submit-area">
+    <button class="submit-btn" id="submit-btn" onclick="submitForm()">설문 제출하기</button>
+    <div class="submit-note">응답 내용은 익명으로 수집되며 서비스 개선 목적으로만 사용됩니다.</div>
+    <div class="error-msg" id="error-msg">제출 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.</div>
+  </div>
+</div><!-- /survey-wrap -->
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-txt">제출 중...</div>
+</div>
+
+<!-- DONE -->
+<div class="done-screen" id="done-screen">
+  <div class="done-icon-wrap">🏓</div>
+  <h2>소중한 의견 감사합니다!</h2>
+  <p>고객님의 의견은 탁구발전소24<br>어린이대공원역점의 서비스 개선에<br>직접 반영됩니다.</p>
+  <div class="done-brand">탁구발전소24 · 주식회사 무브히</div>
+</div>
+
+<script>
+// ★ 여기에 Apps Script 웹앱 URL을 붙여넣으세요
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzUjr3VuG16eieBtw2G4PdZ7YumSY9XEIuuWUyymk9r6LosFY36IZQfO5FNtDtzLzQvCA/exec";
+
+// 별점 인터랙션
+document.querySelectorAll('.stars').forEach(row => {
+  const labels = row.querySelectorAll('label');
+  const inputs = row.querySelectorAll('input');
+
+  labels.forEach((lbl, idx) => {
+    lbl.addEventListener('mouseenter', () => {
+      labels.forEach((l, i) => l.classList.toggle('lit', i <= idx));
+    });
+    lbl.addEventListener('click', () => {
+      inputs[idx].checked = true;
+      labels.forEach((l, i) => l.classList.toggle('lit', i <= idx));
+      updateProgress();
+    });
+  });
+  row.addEventListener('mouseleave', () => {
+    const checked = row.querySelector('input:checked');
+    const val = checked ? parseInt(checked.value) - 1 : -1;
+    labels.forEach((l, i) => l.classList.toggle('lit', i <= val));
+  });
+});
+
+// 칩 선택 시 진행도 업데이트
+document.querySelectorAll('.chips input').forEach(input => {
+  input.addEventListener('change', updateProgress);
+});
+document.querySelectorAll('textarea').forEach(ta => {
+  ta.addEventListener('input', updateProgress);
+});
+
+// 진행도
+const totalQ = 11;
+function countAnswered() {
+  let n = 0;
+  ['q_temp','q_air','q_clean','q_light','q_equip','q_rest','q_change','q_app','q_price','q_qr','q_lesson'].forEach(name => {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    if (el) n++;
+  });
+  return n;
+}
+function updateProgress() {
+  const n = countAnswered();
+  const pct = Math.round((n / totalQ) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-label').textContent = n === 0 ? '설문 시작 전' : n === totalQ ? '모든 항목 완료' : `${n}/${totalQ} 항목 응답`;
+}
+
+// 제출
+function submitForm() {
+  const btn = document.getElementById('submit-btn');
+  const errMsg = document.getElementById('error-msg');
+  errMsg.classList.remove('show');
+
+  const now = new Date();
+  const timestamp = now.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
+
+  const data = {
+    timestamp,
+    branch: '어린이대공원역점',
+    q_temp: getValue('q_temp'),
+    q_air: getValue('q_air'),
+    q_clean: getValue('q_clean'),
+    q_light: getValue('q_light'),
+    q_equip: getValue('q_equip'),
+    q_rest: getValue('q_rest'),
+    q_change: getValue('q_change'),
+    q_app: getValue('q_app'),
+    q_price: getValue('q_price'),
+    q_qr: getValue('q_qr'),
+    q_items: document.querySelector('textarea[name="q_items"]').value.trim(),
+    q_lesson: getValue('q_lesson'),
+    q_free: document.querySelector('textarea[name="q_free"]').value.trim()
+  };
+
+  if (SHEET_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL") {
+    alert("⚠️ Apps Script URL을 설정해주세요.\nsurvey.html 파일 내 SHEET_URL 변수를 수정하세요.");
+    return;
+  }
+
+  btn.disabled = true;
+  document.getElementById('loading').classList.add('show');
+
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  .then(() => {
+    document.getElementById('loading').classList.remove('show');
+    document.getElementById('survey-wrap').style.display = 'none';
+    document.getElementById('done-screen').classList.add('show');
+    document.querySelector('.progress-wrap').style.display = 'none';
+  })
+  .catch(() => {
+    document.getElementById('loading').classList.remove('show');
+    btn.disabled = false;
+    errMsg.classList.add('show');
+  });
+}
+
+function getValue(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '';
+}
+</script>
+</body>
+</html>
